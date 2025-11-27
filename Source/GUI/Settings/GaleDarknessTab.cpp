@@ -1,9 +1,13 @@
+// GaleDarknessTab.cpp
 #include "GaleDarknessTab.h"
+#include "../../Common/CommonTypes.h"
 
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QLabel>
 #include <QVBoxLayout>
+#include <QString>
+#include <optional>
 
 GaleDarknessTab::GaleDarknessTab(QWidget* parent) : QWidget(parent)
 {
@@ -17,6 +21,10 @@ GaleDarknessTab::GaleDarknessTab(QWidget* parent) : QWidget(parent)
   m_cmbGender = new QComboBox();
   m_cmbGender->addItems(GUICommon::genderStr);
   m_cmbGender->setCurrentIndex(static_cast<int>(GUICommon::gender::AnyGender));
+
+  QLabel* lblAntiPID = new QLabel(tr("Filter by target anti-shiny PID (hex):"));
+  m_leAntiPID = new QLineEdit();
+  m_leAntiPID->setPlaceholderText("Leave blank to exclude from filter");
 
   m_chkPalVersion =
       new QCheckBox("Use the PAL version of the game - LEAVE UNCHECKED IF YOU DO NOT USE IT");
@@ -35,6 +43,7 @@ GaleDarknessTab::GaleDarknessTab(QWidget* parent) : QWidget(parent)
   additionalInputLayout->setLabelAlignment(Qt::AlignRight);
   additionalInputLayout->addRow(lblShininess, m_cmbShininess);
   additionalInputLayout->addRow(lblGender, m_cmbGender);
+  additionalInputLayout->addRow(lblAntiPID, m_leAntiPID);
 
   QVBoxLayout* eeveeLayout = new QVBoxLayout;
   eeveeLayout->addWidget(m_predictorFiltersEevee);
@@ -71,6 +80,23 @@ GUICommon::gender GaleDarknessTab::getGender() const
   return static_cast<GUICommon::gender>(m_cmbGender->currentIndex());
 }
 
+std::optional<u32> GaleDarknessTab::getAntiPID() const
+{
+  QString pidStr = m_leAntiPID->text().trimmed();
+  if (pidStr.isEmpty())
+    return std::nullopt;
+
+  if (pidStr.startsWith("0x", Qt::CaseInsensitive))
+    pidStr = pidStr.mid(2);
+
+  bool ok = false;
+  u32 pid = pidStr.toUInt(&ok, 16);
+  if (!ok)
+    return std::nullopt;
+
+  return pid;
+}
+
 bool GaleDarknessTab::getPalVersionEnabled() const
 {
   return m_chkPalVersion->isChecked();
@@ -84,6 +110,12 @@ void GaleDarknessTab::setShininess(const GUICommon::shininess shininess)
 void GaleDarknessTab::setGender(const GUICommon::gender gender)
 {
   m_cmbGender->setCurrentIndex(static_cast<int>(gender));
+}
+
+
+void GaleDarknessTab::setAntiPID(const QString& pidStr)
+{
+  m_leAntiPID->setText(pidStr);
 }
 
 void GaleDarknessTab::setPalVersionEnabled(const bool palVersionEnabled)

@@ -1,3 +1,4 @@
+// GaleDarknessRNGSystem.cpp
 #include "GaleDarknessRNGSystem.h"
 
 #include <array>
@@ -504,6 +505,7 @@ BaseRNGSystem::StartersPrediction GaleDarknessRNGSystem::generateStarterPokemons
   u32 lTrainerId = LCG(seed) >> 16;
   u32 hTrainerId = LCG(seed) >> 16;
   result.trainerId = lTrainerId;
+  result.secretId = hTrainerId;
 
   // Dummy personality ID (doesn't matter)
   LCG(seed);

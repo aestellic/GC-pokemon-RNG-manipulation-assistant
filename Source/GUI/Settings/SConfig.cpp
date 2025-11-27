@@ -1,4 +1,6 @@
+// SConfig.cpp
 #include "SConfig.h"
+#include "../../Common/CommonTypes.h"
 
 #include <thread>
 
@@ -179,6 +181,22 @@ GUICommon::gender SConfig::getEeveeGender() const
                                             .toInt());
 }
 
+std::optional<u32> SConfig::getAntiPID() const
+{
+  QString pidStr = m_settings->value("galeDarknessPredictor/antiPID", "").toString().trimmed();
+  if (pidStr.isEmpty())
+    return std::nullopt;
+  
+  if (pidStr.startsWith("0x", Qt::CaseInsensitive))
+    pidStr = pidStr.mid(2);
+
+  bool ok = false;
+  u32 pid = pidStr.toUInt(&ok, 16);
+  if (!ok)
+    return std::nullopt;
+  return pid;
+}
+
 bool SConfig::getXDPalVersionEnabled() const
 {
   return m_settings->value("galeDarknessPredictor/PALVersionEnabled", false).toBool();
@@ -322,6 +340,14 @@ void SConfig::setEeveeShininess(const GUICommon::shininess shininess) const
 void SConfig::setEeveeGender(const GUICommon::gender gender) const
 {
   m_settings->setValue("galeDarknessPredictor/eevee/gender", static_cast<int>(gender));
+}
+
+void SConfig::setAntiPID(const std::optional<unsigned int> pidOpt) const
+{
+  if (pidOpt)
+    m_settings->setValue("galeDarknessPredictor/antiPID", QString("0x%1").arg(*pidOpt, 8, 16, QChar('0')));
+  else
+    m_settings->remove("galeDarknessPredictor/antiPID");
 }
 
 void SConfig::setXDPalVersionEnabled(const bool xdPalVersionEnabled) const

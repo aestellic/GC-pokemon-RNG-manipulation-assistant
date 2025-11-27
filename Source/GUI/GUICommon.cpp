@@ -5,7 +5,7 @@
 namespace GUICommon
 {
 QStringList gamesStr =
-    QStringList({QObject::tr("Pokemon Colosseum"), QObject::tr("Pokemon XD: Gale of Darkness")});
+    QStringList({QObject::tr("Pokemon Colosseum (use the official program for this; this one will crash)"), QObject::tr("Pokemon XD: Gale of Darkness")});
 QStringList platformsStr = QStringList({"Nintendo GameCube", "Nintendo Wii"});
 
 QStringList naturesStr = QStringList(

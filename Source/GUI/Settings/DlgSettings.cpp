@@ -1,3 +1,4 @@
+// DlgSettings.cpp
 #include "DlgSettings.h"
 
 #include <QFile>
@@ -62,6 +63,11 @@ void DlgSettings::loadSettings()
   loadUmbreonSettings();
   loadEspeonSettings();
   loadEeveeSettings();
+  auto antiPIDOpt = SConfig::getInstance().getAntiPID();
+  if (antiPIDOpt)
+    m_xdTab->setAntiPID(QString("0x%1").arg(*antiPIDOpt, 8, 16, QChar('0')));
+  else
+    m_xdTab->setAntiPID("");
   m_xdTab->setPalVersionEnabled(SConfig::getInstance().getXDPalVersionEnabled());
 }
 
@@ -77,6 +83,7 @@ void DlgSettings::saveSettings() const
   saveUmbreonSettings();
   saveEspeonSettings();
   saveEeveeSettings();
+  SConfig::getInstance().setAntiPID(m_xdTab->getAntiPID());
   SConfig::getInstance().setXDPalVersionEnabled(m_xdTab->getPalVersionEnabled());
   GaleDarknessRNGSystem::setPalEnabled(m_xdTab->getPalVersionEnabled());
 }

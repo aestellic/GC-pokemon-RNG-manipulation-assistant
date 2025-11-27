@@ -1,8 +1,11 @@
+// SConfig.h
 #pragma once
 
 #include <QSettings>
 #include <QVector>
+#include <optional>
 
+#include "../../Common/CommonTypes.h"
 #include "../GUICommon.h"
 
 class SConfig
@@ -33,6 +36,7 @@ public:
 
   GUICommon::shininess getEeveeShininess() const;
   GUICommon::gender getEeveeGender() const;
+  std::optional<u32> getAntiPID() const;
   bool getXDPalVersionEnabled() const;
 
   void setThreadLimit(const int threadLimit);
@@ -58,6 +62,7 @@ public:
 
   void setEeveeShininess(const GUICommon::shininess shininess) const;
   void setEeveeGender(const GUICommon::gender gender) const;
+  void setAntiPID(const std::optional<unsigned int> pidOpt) const;
   void setXDPalVersionEnabled(const bool xdPalVersionEnabled) const;
 
 private:

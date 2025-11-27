@@ -1,3 +1,4 @@
+// PredictorWidget.h
 #pragma once
 
 #include <QHBoxLayout>
@@ -26,6 +27,12 @@ public:
 
 signals:
   void selectedPredictionChanged(BaseRNGSystem::StartersPrediction prediction);
+
+protected:
+  bool inline isPidShiny(const u16 TID, const u16 SID, const u32 PID)
+    {
+      return ((TID ^ SID ^ (PID & 0xFFFF) ^ (PID >> 16)) < 8);
+    }
 
 private:
   const QBrush greenBrush = QBrush(QColor("#32CD32"));
